@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Holiday Trials</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-card: #11121a;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.3);
+      --accent2: #22d3ee;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --danger: #f97373;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 40%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .title span {
+      display: inline-block;
+    }
+
+    .glitch {
+      position: relative;
+      color: var(--text);
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+      animation: glitch 2s infinite;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: hidden;
+      clip-path: inset(0 0 0 0);
+      opacity: 0.6;
+    }
+
+    .glitch::before {
+      color: var(--accent);
+      transform: translate(2px, -1px);
+      animation: glitch-before 2s infinite;
+    }
+
+    .glitch::after {
+      color: var(--accent2);
+      transform: translate(-2px, 1px);
+      animation: glitch-after 2s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 100% { transform: none; }
+      10% { transform: translate(1px, -1px) skew(-0.5deg); }
+      20% { transform: translate(-1px, 1px) skew(0.5deg); }
+      30% { transform: translate(1px, 1px) skew(-0.3deg); }
+      40% { transform: translate(-1px, -1px) skew(0.3deg); }
+      50% { transform: none; }
+    }
+
+    @keyframes glitch-before {
+      0%, 100% { clip-path: inset(0 0 0 0); }
+      10% { clip-path: inset(0 0 70% 0); }
+      20% { clip-path: inset(20% 0 40% 0); }
+      30% { clip-path: inset(40% 0 20% 0); }
+      40% { clip-path: inset(80% 0 0 0); }
+      50% { clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes glitch-after {
+      0%, 100% { clip-path: inset(0 0 0 0); }
+      10% { clip-path: inset(80% 0 0 0); }
+      20% { clip-path: inset(40% 0 20% 0); }
+      30% { clip-path: inset(20% 0 40% 0); }
+      40% { clip-path: inset(0 0 70% 0); }
+      50% { clip-path: inset(0 0 0 0); }
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .pill-row {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .nav-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(30, 64, 175, 0.7);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section {
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.96));
+      border-radius: 1.25rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      padding: 1.6rem 1.4rem 1.6rem;
+      margin-bottom: 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.1), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent2);
+    }
+
+    section h2 span.label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    section h3 {
+      font-size: 1rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    p {
+      line-height: 1.5;
+      font-size: 0.95rem;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    p.muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .hint {
+      border-left: 3px solid var(--accent-soft);
+      padding-left: 0.75rem;
+      margin-top: 0.2rem;
+    }
+
+    .hint-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 0.3rem;
+      margin-bottom: 0.75rem;
+      padding-left: 0;
+    }
+
+    ul li {
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: var(--muted);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-top: 56.25%;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 0.75rem 0 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: #020617;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .badge {
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.25rem 0.6rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .boss {
+      border: 1px solid rgba(248, 113, 113, 0.5);
+    }
+
+    .boss h2 {
+      color: var(--danger);
+    }
+
+    .boss-questions {
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .boss-questions li {
+      color: var(--text);
+    }
+
+    .small {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 1.9rem 1.75rem 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="pill-row">
+        <div class="pill">Side Quest</div>
+        <div class="pill">Basement Edition</div>
+      </div>
+      <div class="title">
+        <span class="glitch" data-text="THE HOLIDAY TRIALS">THE HOLIDAY TRIALS</span>
+      </div>
+      <p class="subtitle">
+        Three creatures. Three challenges. One final boss.
+      </p>
+      <nav>
+        <button class="nav-btn" data-scroll="#intro">Intro</button>
+        <button class="nav-btn" data-scroll="#trial1">Trial 1</button>
+        <button class="nav-btn" data-scroll="#trial2">Trial 2</button>
+        <button class="nav-btn" data-scroll="#trial3">Trial 3</button>
+        <button class="nav-btn" data-scroll="#boss">Final Boss</button>
+      </nav>
+    </header>
+
+    <!-- INTRO SECTION -->
+    <section id="intro">
+      <h2><span class="label">Phase 0</span> INTRODUCTION</h2>
+      <p>
+        Greetings, Challenger. You have been selected to participate in a very serious,
+        extremely official—totally not scuffed—basement-side quest.
+      </p>
+
+      <h3>Mission Briefing</h3>
+      <p>
+        Watch the masked transmission below, then begin your Trials in order:
+        <strong>Rider</strong>, <strong>Wool</strong>, <strong>Dugtrios</strong>, and finally the
+        <strong>Basement Beast</strong>.
+      </p>
+
+	<div class="video-wrapper">
+	  <video
+	    id="introVideo"
+	    src="Secret%20Santa%20Video%20Final.mp4"
+	    autoplay
+	    muted
+	    playsinline
+	    controls
+	    preload="auto"
+	    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"
+	  ></video>
+	</div>
+
+      <p class="muted">
+        Once you’ve watched the briefing, scroll down to <strong>Trial 1</strong> to begin.
+      </p>
+    </section>
+
+    <!-- TRIAL 1 -->
+    <section id="trial1">
+      <h2><span class="label">Trial 1</span> THE RIDER</h2>
+      <div class="badge-row">
+        <div class="badge">Objective: Find the first gift</div>
+      </div>
+
+      <h3>Flavor Text</h3>
+      <p>
+        Some warriors ride noble steeds. Others… not so much.
+        Your first Trial belongs to the Rider.
+      </p>
+
+      <h3>Your Clue</h3>
+      <div class="hint">
+        <p class="hint-label">Location Hint</p>
+        <p>
+          To complete this trial, harness the symbiosis between master and steed. Let your master guide you, and the first gift you will find
+        </p>
+      </div>
+
+      <ul>
+        <li>↳ In plain English: put on a blindfold and have someone hop on your back and guide you.</li>
+        <li>↳ Your first gift will be hidden there.</li>
+      </ul>
+
+      <p class="muted small">
+        When you find the physical gift for Trial 1, return here
+        to proceed to <strong>Trial 2</strong>.
+      </p>
+    </section>
+
+    <!-- TRIAL 2 -->
+    <section id="trial2">
+      <h2><span class="label">Trial 2</span> THE WOOL</h2>
+      <div class="badge-row">
+        <div class="badge">Objective: Find the second gift</div>
+      </div>
+
+      <h3>Flavor Text</h3>
+      <p>
+        Mareep are gentle creatures. They wander lazily, seeking warm lights and soft places to rest.
+        Slight risk of static shock… but that’s future-you’s problem.
+      </p>
+
+      <h3>Your Clue</h3>
+      <div class="hint">
+        <p class="hint-label">Location Hint</p>
+        <p>
+          Your next clue lies where humans gather to train their bodies  
+          <em>or lose at pool while claiming they were “just warming up.”</em>
+        </p>
+        <p>
+          Seek the <strong>zone of iron and felt</strong>.  
+          The clue rests where Mareep would go to recharge.
+        </p>
+      </div>
+
+      <ul>
+        <li>↳ In plain English: check the mini gym / pool table area.</li>
+        <li>↳ Do not claim your gift before pumping some iron ;).</li>
+      </ul>
+
+      <p class="muted small">
+        After recovering the gift for Trial 2,
+        return here and move on to <strong>Trial 3</strong>.
+      </p>
+    </section>
+
+    <!-- TRIAL 3 -->
+    <section id="trial3">
+      <h2><span class="label">Trial 3</span> THE DUGTRIOS</h2>
+      <div class="badge-row">
+        <div class="badge">Objective: Find the final gift</div>
+      </div>
+
+      <h3>Flavor Text</h3>
+      <p>
+        Three heads. One purpose. Masters of the underground—and apparently now professional
+        baseball players. The Dugtrios have hidden themselves in a forbidden cave...
+      </p>
+
+      <h3>Your Clue</h3>
+      <div class="hint">
+        <p class="hint-label">Location Hint</p>
+        <p>
+          For this trial, you must conquer the <strong>Hidden Burrows</strong>—  
+          and resurface the Dugtrios!
+        </p>
+        <p>
+          Your gift lies <strong>in the rocky area of the forbidden cave,</strong>  
+          you just have to convince the warden to let you in...
+        </p>
+      </div>
+
+      <ul>
+        <li>↳ In plain English: Convince Ben to let you in the sauna.</li>
+      </ul>
+
+      <p class="muted small">
+        When you retrieve the last gift and any associated loot, you will be ready to face
+        the <strong>Final Boss</strong>.
+      </p>
+    </section>
+
+    <!-- FINAL BOSS -->
+    <section id="boss" class="boss">
+      <h2><span class="label">Final Trial</span> THE BASEMENT BEAST</h2>
+      <div class="badge-row">
+        <div class="badge">Type: Social / Trivia Boss</div>
+        <div class="badge">Requirement: Perform in front of the Guild</div>
+      </div>
+
+      <h3>Final Briefing</h3>
+      <p>
+        You have completed the Trials of Rider, Wool, and Dugtrios.  
+        Your inventory is full. Your drip is immense.
+      </p>
+      <p>
+        But one last obstacle remains:  
+        <strong>The Basement Beast</strong>, guardian of the ultimate reward.
+      </p>
+
+      <h3>Your Challenge</h3>
+      <p>
+        To defeat the Beast, you must answer these four questions
+        <strong>out loud</strong> in front of the gathered Guild Members
+        (a.k.a. everyone in the basement).
+      </p>
+
+      <ul class="boss-questions">
+        <li>1. Which game have you bugged on the <em>most</em> this year — and why was it definitely not your fault?</li>
+        <li>2. If Mareep were real, would you pet it? Even with a slight chance of minor electrical damage?</li>
+        <li>3. The Colorado Dugtrios offer you a 3-year contract. Do you join the team… or choose free agency? Explain.</li>
+        <li>4. Who is the man behind the mask?</li>
+
+      </ul>
+
+      <p>
+        When the Guild (everyone watching) decides your answers are worthy,
+        the Treasurekeeper will release your final reward.
+      </p>
+
+      <p class="muted small">
+        Translation for the humans: once you answer these questions, you will get your last gift.
+      </p>
+    </section>
+
+    <footer>
+      Side quest complete? Remember to inspect <strong>every</strong> part of your loot. 🎁
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll for nav buttons
+    document.querySelectorAll(".nav-btn[data-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.querySelector(btn.getAttribute("data-scroll"));
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
